@@ -1,7 +1,9 @@
 import dts from "rollup-plugin-dts"
+import { readFileSync } from "node:fs"
 import esbuild from "rollup-plugin-esbuild"
 
-const name = require("./package.json").main.replace(/\.js$/, "")
+const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url)))
+const name = pkg.main.replace(/\.js$/, "")
 
 const bundle = (config) => ({
   ...config,
