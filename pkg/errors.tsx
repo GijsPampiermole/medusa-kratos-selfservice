@@ -37,7 +37,9 @@ export function handleGetFlowError<S>(
       case "session_aal2_required": {
         const target = err.response?.data.redirect_browser_to
         const offOrigin =
-          !!target && new URL(target, window.location.origin).origin !== window.location.origin
+          !!target &&
+          new URL(target, window.location.origin).origin !==
+            window.location.origin
 
         if (target && !(PREFER_SAME_ORIGIN_AAL2 && offOrigin)) {
           const redirectTo = new URL(target)

@@ -21,7 +21,14 @@ const PLACEHOLDERS: Record<string, string> = {
 }
 
 export function NodeInputDefault(props: NodeInputProps) {
-  const { node, attributes, value = "", setValue, disabled, labelOverride } = props
+  const {
+    node,
+    attributes,
+    value = "",
+    setValue,
+    disabled,
+    labelOverride,
+  } = props
   const [showPw, setShowPw] = useState(false)
   const placeholder = props.placeholder ?? PLACEHOLDERS[attributes.name]
 

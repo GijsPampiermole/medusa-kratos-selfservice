@@ -6,7 +6,10 @@ import {
   rejectConsentRequest,
 } from "../../pkg/hydraAdmin"
 
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+export default async function handler(
+  req: NextApiRequest,
+  res: NextApiResponse,
+) {
   if (req.method !== "POST") {
     res.status(405).end()
     return

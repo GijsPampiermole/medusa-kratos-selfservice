@@ -20,7 +20,13 @@ const Logout: NextPage<Props> = ({ challenge }) => (
 
     <div className="kauth">
       <div className="kcard kcard-enter">
-        <div style={{ display: "flex", justifyContent: "center", marginBottom: 18 }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            marginBottom: 18,
+          }}
+        >
           <span
             style={{
               width: 52,
@@ -88,9 +94,13 @@ const Logout: NextPage<Props> = ({ challenge }) => (
   </>
 )
 
-export const getServerSideProps: GetServerSideProps<Props> = async ({ query }) => {
+export const getServerSideProps: GetServerSideProps<Props> = async ({
+  query,
+}) => {
   const challenge =
-    typeof query.logout_challenge === "string" ? query.logout_challenge : undefined
+    typeof query.logout_challenge === "string"
+      ? query.logout_challenge
+      : undefined
 
   if (!challenge) {
     return { redirect: { destination: "/", permanent: false } }

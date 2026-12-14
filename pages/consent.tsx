@@ -25,7 +25,11 @@ type Props = {
   requestedScope: string[]
 }
 
-const Consent: NextPage<Props> = ({ challenge, clientName, requestedScope }) => (
+const Consent: NextPage<Props> = ({
+  challenge,
+  clientName,
+  requestedScope,
+}) => (
   <>
     <Head>
       <title>Authorize · Medusa</title>
@@ -35,7 +39,13 @@ const Consent: NextPage<Props> = ({ challenge, clientName, requestedScope }) => 
 
     <div className="kauth">
       <div className="kcard kcard-enter">
-        <div style={{ display: "flex", justifyContent: "center", marginBottom: 18 }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            marginBottom: 18,
+          }}
+        >
           <span
             style={{
               width: 52,
@@ -82,13 +92,30 @@ const Consent: NextPage<Props> = ({ challenge, clientName, requestedScope }) => 
             return (
               <li
                 key={scope}
-                style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: "7px 0" }}
+                style={{
+                  display: "flex",
+                  gap: 10,
+                  alignItems: "flex-start",
+                  padding: "7px 0",
+                }}
               >
-                <span style={{ color: "var(--accent-hi)", marginTop: 3, flexShrink: 0 }}>
+                <span
+                  style={{
+                    color: "var(--accent-hi)",
+                    marginTop: 3,
+                    flexShrink: 0,
+                  }}
+                >
                   <KIcon name="check" size={15} />
                 </span>
                 <div>
-                  <div style={{ fontSize: 14, color: "var(--fg-0)", fontWeight: 500 }}>
+                  <div
+                    style={{
+                      fontSize: 14,
+                      color: "var(--fg-0)",
+                      fontWeight: 500,
+                    }}
+                  >
                     {info.label}
                   </div>
                   {info.description && (
@@ -154,9 +181,13 @@ const Consent: NextPage<Props> = ({ challenge, clientName, requestedScope }) => 
   </>
 )
 
-export const getServerSideProps: GetServerSideProps<Props> = async ({ query }) => {
+export const getServerSideProps: GetServerSideProps<Props> = async ({
+  query,
+}) => {
   const challenge =
-    typeof query.consent_challenge === "string" ? query.consent_challenge : undefined
+    typeof query.consent_challenge === "string"
+      ? query.consent_challenge
+      : undefined
 
   if (!challenge) {
     return { redirect: { destination: "/", permanent: false } }
@@ -168,7 +199,8 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ query }) =
     // Already granted before (and remembered) — accept without prompting.
     const { redirect_to } = await acceptConsentRequest(challenge, {
       grant_scope: consentRequest.requested_scope,
-      grant_access_token_audience: consentRequest.requested_access_token_audience,
+      grant_access_token_audience:
+        consentRequest.requested_access_token_audience,
     })
     return { redirect: { destination: redirect_to, permanent: false } }
   }
@@ -176,7 +208,8 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ query }) =
   return {
     props: {
       challenge,
-      clientName: consentRequest.client.client_name || consentRequest.client.client_id,
+      clientName:
+        consentRequest.client.client_name || consentRequest.client.client_id,
       requestedScope: consentRequest.requested_scope,
     },
   }

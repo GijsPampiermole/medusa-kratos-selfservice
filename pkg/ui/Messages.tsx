@@ -13,9 +13,12 @@ const kindClass = (type: string) => {
   return "kalert-info"
 }
 
-const kindIcon = (type: string): { name: "alert" | "checkCircle" | "info"; color: string } => {
+const kindIcon = (
+  type: string,
+): { name: "alert" | "checkCircle" | "info"; color: string } => {
   if (type === "error") return { name: "alert", color: "var(--crit)" }
-  if (type === "success") return { name: "checkCircle", color: "var(--accent-hi)" }
+  if (type === "success")
+    return { name: "checkCircle", color: "var(--accent-hi)" }
   return { name: "info", color: "var(--cool)" }
 }
 
@@ -33,7 +36,12 @@ export const Message = ({ message }: MessageProps) => {
       data-testid={`ui/message/${message.id}`}
       role={message.type === "error" ? "alert" : "status"}
     >
-      <KIcon name={icon.name} size={17} color={icon.color} style={{ flexShrink: 0, marginTop: 1 }} />
+      <KIcon
+        name={icon.name}
+        size={17}
+        color={icon.color}
+        style={{ flexShrink: 0, marginTop: 1 }}
+      />
       <div style={{ flex: 1 }}>{message.text}</div>
       <button
         type="button"

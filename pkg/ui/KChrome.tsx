@@ -5,7 +5,10 @@ export function KChrome() {
   const [theme, setTheme] = useState<"dark" | "light">("dark")
 
   useEffect(() => {
-    const stored = localStorage.getItem("kratos_theme") as "dark" | "light" | null
+    const stored = localStorage.getItem("kratos_theme") as
+      | "dark"
+      | "light"
+      | null
     const t = stored ?? "dark"
     setTheme(t)
     document.documentElement.setAttribute("data-theme", t)
@@ -15,7 +18,9 @@ export function KChrome() {
     const next = theme === "dark" ? "light" : "dark"
     setTheme(next)
     document.documentElement.setAttribute("data-theme", next)
-    try { localStorage.setItem("kratos_theme", next) } catch {}
+    try {
+      localStorage.setItem("kratos_theme", next)
+    } catch {}
   }
 
   return (

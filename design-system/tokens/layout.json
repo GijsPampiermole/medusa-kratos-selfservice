@@ -24,7 +24,11 @@
     "pill": { "$type": "dimension", "$value": 999 }
   },
   "size": {
-    "control": { "$type": "dimension", "$value": 46, "$description": "Input / button height" },
+    "control": {
+      "$type": "dimension",
+      "$value": 46,
+      "$description": "Input / button height"
+    },
     "controlSm": { "$type": "dimension", "$value": 40 },
     "sso": { "$type": "dimension", "$value": 42 },
     "otpWidth": { "$type": "dimension", "$value": 46 },
@@ -51,7 +55,10 @@
     },
     "popover": {
       "$type": "shadow",
-      "$value": { "dark": "0 18px 44px -18px rgba(0,0,0,0.6)", "light": "0 18px 44px -22px rgba(26,28,24,0.28)" }
+      "$value": {
+        "dark": "0 18px 44px -18px rgba(0,0,0,0.6)",
+        "light": "0 18px 44px -22px rgba(26,28,24,0.28)"
+      }
     },
     "focusRing": {
       "$type": "dimension",

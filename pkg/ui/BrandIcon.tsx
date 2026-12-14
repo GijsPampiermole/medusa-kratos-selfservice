@@ -16,7 +16,12 @@ function InitialBadge({ provider, size }: { provider: string; size: number }) {
   return (
     <span
       className="ksso-badge"
-      style={{ width: size, height: size, background: "var(--bg-4)", fontSize: 11 }}
+      style={{
+        width: size,
+        height: size,
+        background: "var(--bg-4)",
+        fontSize: 11,
+      }}
     >
       {provider.slice(0, 1).toUpperCase()}
     </span>
@@ -24,7 +29,12 @@ function InitialBadge({ provider, size }: { provider: string; size: number }) {
 }
 
 export function BrandIcon({ provider, size = 18 }: Props) {
-  const common = { width: size, height: size, viewBox: "0 0 24 24", "aria-hidden": true }
+  const common = {
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    "aria-hidden": true,
+  }
 
   switch (provider) {
     case "google":

@@ -19,7 +19,11 @@ const ErrorPage: NextPage<Props> = ({ statusCode }) => {
   return (
     <>
       <Head>
-        <title>{isNotFound ? "Page not found · Medusa" : "Something went wrong · Medusa"}</title>
+        <title>
+          {isNotFound
+            ? "Page not found · Medusa"
+            : "Something went wrong · Medusa"}
+        </title>
       </Head>
       <ErrorCard
         tone={isNotFound ? "cool" : "crit"}
@@ -28,10 +32,14 @@ const ErrorPage: NextPage<Props> = ({ statusCode }) => {
           isNotFound
             ? "That page doesn't exist, or it moved somewhere else."
             : statusCode
-            ? `The server ran into a problem (error ${statusCode}).`
-            : "The app ran into an unexpected problem."
+              ? `The server ran into a problem (error ${statusCode}).`
+              : "The app ran into an unexpected problem."
         }
-        action={isNotFound ? undefined : { label: "Try again", onClick: () => router.reload() }}
+        action={
+          isNotFound
+            ? undefined
+            : { label: "Try again", onClick: () => router.reload() }
+        }
       />
     </>
   )

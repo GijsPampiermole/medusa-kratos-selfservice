@@ -181,15 +181,20 @@ const Verification: NextPage = () => {
                 lineHeight: 1.5,
               }}
             >
-              {email
-                ? <>Enter the 6-digit code we sent to <strong style={{ color: "var(--fg-1)" }}>{email}</strong>.</>
-                : "Enter the 6-digit code we sent to your email."}
+              {email ? (
+                <>
+                  Enter the 6-digit code we sent to{" "}
+                  <strong style={{ color: "var(--fg-1)" }}>{email}</strong>.
+                </>
+              ) : (
+                "Enter the 6-digit code we sent to your email."
+              )}
             </p>
           </div>
 
           {flow && <Messages messages={flow.ui.messages} />}
 
-          {!flow && <CardSkeleton rows={["otp","button"]} />}
+          {!flow && <CardSkeleton rows={["otp", "button"]} />}
 
           {flow && (
             <form

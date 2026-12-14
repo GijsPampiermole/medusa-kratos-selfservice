@@ -18,7 +18,13 @@ const label = (provider: string) =>
  * stay identical. Each button submits the real Kratos oidc node, so the flow
  * behaves exactly as it would through the generic renderer.
  */
-export function SsoGrid({ nodes, disabled }: { nodes: UiNode[]; disabled: boolean }) {
+export function SsoGrid({
+  nodes,
+  disabled,
+}: {
+  nodes: UiNode[]
+  disabled: boolean
+}) {
   if (nodes.length === 0) return null
 
   return (
