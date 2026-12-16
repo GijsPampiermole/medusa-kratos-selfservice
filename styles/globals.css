@@ -2,3 +2,33 @@
 @import "../design-system/dist/css/tokens.css";
 @import "./kratos-tokens.css";
 @import "./kratos.css";
+
+/* SN Pro, the app's brand font (public/fonts/README.md) */
+@font-face {
+  font-family: "SN Pro";
+  src: url("/fonts/SNPro-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SN Pro";
+  src: url("/fonts/SNPro-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SN Pro";
+  src: url("/fonts/SNPro-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SN Pro";
+  src: url("/fonts/SNPro-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
