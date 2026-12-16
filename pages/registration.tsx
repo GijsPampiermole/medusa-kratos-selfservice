@@ -19,6 +19,7 @@ import { handleFlowError } from "../pkg/errors"
 import ory from "../pkg/sdk"
 import { AuthFooter } from "../pkg/ui/AuthFooter"
 import { CardSkeleton } from "../pkg/ui/CardSkeleton"
+import { DefaultSubmit } from "../pkg/ui/DefaultSubmit"
 import { KChrome } from "../pkg/ui/KChrome"
 import { Node } from "../pkg/ui/Node"
 import { SsoGrid } from "../pkg/ui/SsoGrid"
@@ -236,6 +237,10 @@ const Registration: NextPage = () => {
               method={flow.ui.method}
               onSubmit={handleSubmit}
             >
+              {/* Enter in a field submits the email/password form, not the
+                  first social sign-in tile (see DefaultSubmit) */}
+              <DefaultSubmit node={passwordSubmitNode} disabled={isLoading} />
+
               {/* Script nodes */}
               {scriptNodes.map((node, k) => (
                 <Node

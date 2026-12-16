@@ -7,15 +7,19 @@ export { config }
 // And create the Ory Cloud API "bridge".
 export default createApiHandler({
   fallbackToPlayground: true,
-  // The proxy rewrites the Domain of every cookie Kratos sets. With
-  // `dontUseTldForCookieDomain: true` it pins them to this exact host
-  // (accounts.nirah.nl), so the session cookie is NEVER sent to the other
-  // *.nirah.nl sites. That broke the admin portal (admin.nirah.nl): Oathkeeper
-  // forwards the browser's cookies to Kratos' /sessions/whoami and got "no
-  // active session". Without the option the cookies get the registrable domain
-  // (nirah.nl), the same domain Kratos itself is configured with
-  // (`cookies.domain: nirah.nl`). Only vercel.app-style public suffixes need
-  // the option, and nirah.nl is not one.
+  // The proxy rewrites the Domain of every cookie Kratos sets. Left to itself
+  // it guesses the registrable domain from the Host header, which is right on
+  // production (accounts.nirah.nl -> nirah.nl) but wrong on staging:
+  // accounts.staging.nirah.nl also becomes nirah.nl, so staging's session
+  // cookie reached production (same `ory_kratos_session` name). COOKIE_DOMAIN
+  // is the same domain Kratos itself uses (`cookies.domain`): nirah.nl on
+  // production, staging.nirah.nl on staging (micro-services
+  // scripts/staging-hostnames.py rewrites it). NMEDUSA-106.
+  //
+  // Never host-only (`dontUseTldForCookieDomain`): that pinned the cookies to
+  // accounts.nirah.nl, so they never reached admin.nirah.nl, and the
+  // host-only copies it left behind are what middleware.ts cleans up.
+  forceCookieDomain: process.env.COOKIE_DOMAIN || undefined,
   // we require this since we are proxying the Ory requests through nextjs
   // Ory needs to know about our host to generate the correct urls for redirecting back between flows
   // For example between Login MFA and Settings

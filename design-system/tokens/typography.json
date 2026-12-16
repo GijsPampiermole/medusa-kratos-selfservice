@@ -6,14 +6,15 @@
       "sans": {
         "$type": "fontFamily",
         "$value": [
+          "SN Pro",
           "-apple-system",
           "BlinkMacSystemFont",
-          "Inter",
           "Segoe UI",
           "system-ui",
           "sans-serif"
         ],
-        "$flutter": "Inter"
+        "$description": "SN Pro, the Medusa app's brand font (public/fonts, SIL OFL)",
+        "$flutter": "SN Pro"
       },
       "mono": {
         "$type": "fontFamily",

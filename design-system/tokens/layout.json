@@ -19,8 +19,8 @@
   },
   "radius": {
     "sm": { "$type": "dimension", "$value": 8 },
-    "md": { "$type": "dimension", "$value": 12 },
-    "lg": { "$type": "dimension", "$value": 18 },
+    "md": { "$type": "dimension", "$value": 14 },
+    "lg": { "$type": "dimension", "$value": 22 },
     "pill": { "$type": "dimension", "$value": 999 }
   },
   "size": {

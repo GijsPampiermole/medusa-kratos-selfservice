@@ -1,0 +1,123 @@
+name: Build and deploy
+
+# The accounts website (accounts.nirah.nl), built like core-api's (NMEDUSA-109). Runs on a runner Pod INSIDE the production cluster
+# (Docker-in-Docker sidecar, native arm64): the label `kratos-ui-build` only exists there (micro-services
+# infra/kubernetes/platform/arc). GitHub just tells the runner "a push happened".
+# 1. builds registry.nirah.nl/medusa/kratos-ui:<12-char commit> and pushes it to the registry;
+# 2. pins it by digest in micro-services (scripts/pin-image.sh kratos-ui) with the runner's deploy key: a build of master into
+#    micro-services' main (production), anything else (the staging branch, or a branch run by hand) into micro-services' staging
+#    branch (staging only);
+# 3. Argo CD rolls it out (~3 minutes).
+# Replaces docker-publish.yml, which had no registry credentials and always failed.
+on:
+  push:
+    branches: [master, staging]
+  workflow_dispatch: {}
+
+concurrency:
+  group: kratos-ui-build
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  DISCORD_TAG_ID: "1582371856449675285" # the Jobs forum's "Micro-services" tag (required on every post); swap for an "Accounts" tag if one is made
+
+jobs:
+  build:
+    runs-on: kratos-ui-build
+    outputs:
+      discord_message_id: ${{ steps.discord.outputs.message_id }}
+      discord_thread_id: ${{ steps.discord.outputs.thread_id }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      # Opens this run's thread in the Discord Jobs channel (🟡 building); the notify job below closes it. Never fails the build.
+      - name: Announce on Discord
+        id: discord
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          COMMIT_TITLE: ${{ github.event.head_commit.message }}
+          NOTE: ${{ github.ref_name == 'master' && 'Deploys to production (accounts.nirah.nl)' || 'Deploys to staging (accounts.staging.nirah.nl)' }}
+          STAGING: ${{ github.ref_name != 'master' }}
+          IMAGE_REPO: medusa/kratos-ui
+        run: bash .github/scripts/discord-notify.sh start
+
+      - name: Log in to the registry
+        run: echo "$REGISTRY_PASSWORD" | docker login "$REGISTRY" -u "$REGISTRY_USERNAME" --password-stdin
+
+      - name: Build and push (layers are cached in the registry)
+        run: |
+          sha="${GITHUB_SHA::12}"
+          image="$REGISTRY/medusa/kratos-ui"
+          docker buildx create --name ci --driver docker-container --driver-opt network=host --use
+          docker buildx build --builder ci --platform linux/arm64 \
+            --cache-from "type=registry,ref=$image:buildcache" \
+            --cache-to "type=registry,ref=$image:buildcache,mode=max,image-manifest=true,oci-mediatypes=true" \
+            --tag "$image:$sha" --push .
+          echo "TAG=$sha" >> "$GITHUB_ENV"
+
+      - name: Deploy (pin the image in micro-services; Argo CD rolls it out)
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
+          # GitHub's published ed25519 host key (https://docs.github.com/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints)
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > ~/.ssh/known_hosts
+          export GIT_SSH_COMMAND='ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes'
+          git config --global user.name "kratos-ui build"
+          git config --global user.email "build@nirah.nl"
+          # master goes to production; everything else only to the staging cluster
+          if [ "$GITHUB_REF_NAME" = master ]; then TARGET=main; else TARGET=staging; fi
+          echo "TARGET=$TARGET" >> "$GITHUB_ENV"
+          git clone --depth 20 --branch "$TARGET" git@github.com:GijsPampiermole/micro-services.git "$RUNNER_TEMP/micro-services"
+          cd "$RUNNER_TEMP/micro-services"
+          PUSH_HOST="$REGISTRY" bash scripts/pin-image.sh kratos-ui "$TAG"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:$TARGET"; then exit 0; fi
+            git pull --rebase origin "$TARGET"
+          done
+          echo "::error::could not push the pin to micro-services" >&2
+          exit 1
+
+      - name: Summary
+        run: |
+          {
+            echo "Built \`medusa/kratos-ui:$TAG\` from \`$GITHUB_REF_NAME\` and pinned it in micro-services' \`$TARGET\` branch."
+            echo "Argo CD rolls it out within about 3 minutes."
+            echo
+            echo "To roll back: put an earlier digest back in infra/kubernetes/platform/ory/kratos-ui/deployment.yaml (they're listed there)."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # After the build, whatever happened: marks the thread ✅ / ❌ / ⚪ and posts a short report. Setup: .github/scripts/discord-notify.sh
+  notify:
+    needs: build
+    if: always() && needs.build.result != 'skipped'
+    runs-on: kratos-ui-build
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # the build job's steps, timings and log
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+
+      - name: Report on Discord
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          COMMIT_TITLE: ${{ github.event.head_commit.message }}
+          NOTE: ${{ github.ref_name == 'master' && 'Deploys to production (accounts.nirah.nl)' || 'Deploys to staging (accounts.staging.nirah.nl)' }}
+          STAGING: ${{ github.ref_name != 'master' }}
+          IMAGE_REPO: medusa/kratos-ui
+          RESULT: ${{ needs.build.result }}
+          BUILD_JOB: build
+          MESSAGE_ID: ${{ needs.build.outputs.discord_message_id }}
+          THREAD_ID: ${{ needs.build.outputs.discord_thread_id }}
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/discord-notify.sh finish

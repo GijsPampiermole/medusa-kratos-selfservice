@@ -322,6 +322,14 @@ body {
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
+/* One provider: full width. Odd count: the last one spans both columns, so
+   3 or 5 providers never leave a hole. */
+.ksso-grid.single {
+  grid-template-columns: 1fr;
+}
+.ksso-grid.odd > .ksso:last-child {
+  grid-column: 1 / -1;
+}
 .ksso {
   display: flex;
   align-items: center;
@@ -390,6 +398,92 @@ body {
   border-color: color-mix(in srgb, var(--accent-hi) 32%, transparent);
   color: var(--accent-hi);
 }
+/* ── Notices (react-toastify, restyled; pages/_app.tsx) ───────── */
+.Toastify__toast-container {
+  width: min(400px, calc(100vw - 32px));
+  padding: 0;
+}
+.Toastify__toast-container--top-center {
+  top: 16px;
+}
+.ktoast {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 12px 12px 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  color: var(--fg-0);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  box-shadow: 0 18px 44px -20px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  cursor: default;
+}
+:root[data-theme="light"] .ktoast {
+  box-shadow: 0 16px 40px -22px rgba(28, 25, 18, 0.35);
+}
+.ktoast::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ktoast-error::before {
+  background: var(--crit-soft);
+}
+.ktoast-error {
+  border-color: color-mix(in srgb, var(--crit) 32%, var(--line-2));
+}
+.ktoast-success::before {
+  background: var(--accent-soft);
+}
+.ktoast-success {
+  border-color: color-mix(in srgb, var(--accent-hi) 32%, var(--line-2));
+}
+.ktoast-info::before,
+.ktoast-default::before,
+.ktoast-warning::before {
+  background: var(--cool-soft);
+}
+.ktoast-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+.ktoast-body .Toastify__toast-icon {
+  width: auto;
+  margin: 1px 0 0;
+  flex-shrink: 0;
+}
+.ktoast-close {
+  position: relative;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: var(--fg-3);
+}
+.ktoast-close:hover {
+  color: var(--fg-1);
+  background: var(--bg-3);
+}
+
 .kalert-info {
   background: var(--cool-soft);
   border-color: color-mix(in srgb, var(--cool) 30%, transparent);

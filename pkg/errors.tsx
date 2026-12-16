@@ -66,20 +66,30 @@ export function handleGetFlowError<S>(
         return
       case "self_service_flow_return_to_forbidden":
         // The flow expired, let's request a new one.
-        toast.error("The return_to address is not allowed.")
+        toast.error("The return_to address is not allowed.", {
+          toastId: "return_to_forbidden",
+        })
         resetFlow(undefined)
         await router.push("/" + flowType)
         return
       case "self_service_flow_expired":
         // The flow expired, let's request a new one.
-        toast.error("Your interaction expired, please fill out the form again.")
+        toast.error(
+          "Your interaction expired, please fill out the form again.",
+          {
+            toastId: "flow_expired",
+          },
+        )
         resetFlow(undefined)
         await router.push("/" + flowType)
         return
       case "security_csrf_violation":
         // A CSRF violation occurred. Best to just refresh the flow!
+        // toastId: the page can ask for the same flow twice while it loads
+        // (its effect re-runs as the router settles), which showed this twice.
         toast.error(
-          "A security violation was detected, please fill out the form again.",
+          "Something went wrong with your sign-in session. Please try again.",
+          { toastId: "csrf_violation" },
         )
         resetFlow(undefined)
         await router.push("/" + flowType)

@@ -28,7 +28,12 @@ export function SsoGrid({
   if (nodes.length === 0) return null
 
   return (
-    <div className="ksso-grid">
+    <div
+      className={
+        "ksso-grid" +
+        (nodes.length === 1 ? " single" : nodes.length % 2 ? " odd" : "")
+      }
+    >
       {nodes.map((node, k) => {
         const attrs = node.attributes as UiNodeInputAttributes
         const provider = String(attrs.value ?? "")
