@@ -6,7 +6,11 @@ export function KChrome() {
 
   useEffect(() => {
     const stored = localStorage.getItem("kratos_theme") as "dark" | "light" | null
-    const t = stored ?? "dark"
+    // Until the person picks one, follow the device like the app does.
+    const system = window.matchMedia?.("(prefers-color-scheme: light)").matches
+      ? "light"
+      : "dark"
+    const t = stored ?? system
     setTheme(t)
     document.documentElement.setAttribute("data-theme", t)
   }, [])
