@@ -2,7 +2,10 @@ import type { NextApiRequest, NextApiResponse } from "next"
 
 import { acceptLogoutRequest, rejectLogoutRequest } from "../../pkg/hydraAdmin"
 
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+export default async function handler(
+  req: NextApiRequest,
+  res: NextApiResponse,
+) {
   if (req.method !== "POST") {
     res.status(405).end()
     return

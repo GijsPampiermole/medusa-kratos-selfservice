@@ -11,7 +11,13 @@ import { UiNode, UiNodeInputAttributes } from "@ory/client"
  * copy first makes Enter submit the credentials; clicking the SSO tiles
  * still works exactly as before.
  */
-export function DefaultSubmit({ node, disabled }: { node?: UiNode; disabled: boolean }) {
+export function DefaultSubmit({
+  node,
+  disabled,
+}: {
+  node?: UiNode
+  disabled: boolean
+}) {
   if (!node) return null
   const attrs = node.attributes as UiNodeInputAttributes
 

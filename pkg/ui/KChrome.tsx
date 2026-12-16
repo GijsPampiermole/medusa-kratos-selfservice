@@ -5,7 +5,10 @@ export function KChrome() {
   const [theme, setTheme] = useState<"dark" | "light">("dark")
 
   useEffect(() => {
-    const stored = localStorage.getItem("kratos_theme") as "dark" | "light" | null
+    const stored = localStorage.getItem("kratos_theme") as
+      | "dark"
+      | "light"
+      | null
     // Until the person picks one, follow the device like the app does.
     const system = window.matchMedia?.("(prefers-color-scheme: light)").matches
       ? "light"
@@ -19,7 +22,9 @@ export function KChrome() {
     const next = theme === "dark" ? "light" : "dark"
     setTheme(next)
     document.documentElement.setAttribute("data-theme", next)
-    try { localStorage.setItem("kratos_theme", next) } catch {}
+    try {
+      localStorage.setItem("kratos_theme", next)
+    } catch {}
   }
 
   return (

@@ -3,43 +3,166 @@
   "$description": "Medusa colour tokens. Every colour carries both a dark and light value; the build step emits them as themed CSS custom properties, a TS object and a Flutter ColorScheme.",
   "color": {
     "bg": {
-      "0": { "$type": "color", "$value": { "dark": "#08090a", "light": "#faf8f3" }, "$description": "Page background" },
-      "1": { "$type": "color", "$value": { "dark": "#0e0f0e", "light": "#fffdf8" }, "$description": "Input / inset surface" },
-      "2": { "$type": "color", "$value": { "dark": "#131512", "light": "#f3f0e8" }, "$description": "Card surface" },
-      "3": { "$type": "color", "$value": { "dark": "#1a1d19", "light": "#ebe7dc" }, "$description": "Raised surface, secondary button" },
-      "4": { "$type": "color", "$value": { "dark": "#232722", "light": "#e2dccd" }, "$description": "Hover surface" }
+      "0": {
+        "$type": "color",
+        "$value": { "dark": "#08090a", "light": "#faf8f3" },
+        "$description": "Page background"
+      },
+      "1": {
+        "$type": "color",
+        "$value": { "dark": "#0e0f0e", "light": "#fffdf8" },
+        "$description": "Input / inset surface"
+      },
+      "2": {
+        "$type": "color",
+        "$value": { "dark": "#131512", "light": "#f3f0e8" },
+        "$description": "Card surface"
+      },
+      "3": {
+        "$type": "color",
+        "$value": { "dark": "#1a1d19", "light": "#ebe7dc" },
+        "$description": "Raised surface, secondary button"
+      },
+      "4": {
+        "$type": "color",
+        "$value": { "dark": "#232722", "light": "#e2dccd" },
+        "$description": "Hover surface"
+      }
     },
     "fg": {
-      "0": { "$type": "color", "$value": { "dark": "#f2efe6", "light": "#1c1912" }, "$description": "Primary text" },
-      "1": { "$type": "color", "$value": { "dark": "rgba(242,239,230,0.92)", "light": "rgba(28,25,18,0.92)" }, "$description": "Body text" },
-      "2": { "$type": "color", "$value": { "dark": "rgba(242,239,230,0.74)", "light": "rgba(28,25,18,0.8)" }, "$description": "Secondary text" },
-      "3": { "$type": "color", "$value": { "dark": "rgba(242,239,230,0.55)", "light": "rgba(28,25,18,0.66)" }, "$description": "Muted text, icons" },
-      "4": { "$type": "color", "$value": { "dark": "rgba(242,239,230,0.18)", "light": "rgba(28,25,18,0.18)" }, "$description": "Placeholder" }
+      "0": {
+        "$type": "color",
+        "$value": { "dark": "#f2efe6", "light": "#1c1912" },
+        "$description": "Primary text"
+      },
+      "1": {
+        "$type": "color",
+        "$value": {
+          "dark": "rgba(242,239,230,0.92)",
+          "light": "rgba(28,25,18,0.92)"
+        },
+        "$description": "Body text"
+      },
+      "2": {
+        "$type": "color",
+        "$value": {
+          "dark": "rgba(242,239,230,0.74)",
+          "light": "rgba(28,25,18,0.8)"
+        },
+        "$description": "Secondary text"
+      },
+      "3": {
+        "$type": "color",
+        "$value": {
+          "dark": "rgba(242,239,230,0.55)",
+          "light": "rgba(28,25,18,0.66)"
+        },
+        "$description": "Muted text, icons"
+      },
+      "4": {
+        "$type": "color",
+        "$value": {
+          "dark": "rgba(242,239,230,0.18)",
+          "light": "rgba(28,25,18,0.18)"
+        },
+        "$description": "Placeholder"
+      }
     },
     "accent": {
-      "hi": { "$type": "color", "$value": { "dark": "#3a8c68", "light": "#2d6a4f" }, "$description": "Accent — forest green" },
-      "base": { "$type": "color", "$value": { "dark": "#2d6a4f", "light": "#245840" }, "$description": "Accent, deeper (gradient end)" },
-      "glow": { "$type": "color", "$value": { "dark": "rgba(58,140,104,0.32)", "light": "rgba(45,106,79,0.30)" }, "$description": "Accent glow for shadows" },
-      "soft": { "$type": "color", "$value": { "dark": "rgba(58,140,104,0.14)", "light": "rgba(45,106,79,0.12)" }, "$description": "Accent tint background" }
+      "hi": {
+        "$type": "color",
+        "$value": { "dark": "#3a8c68", "light": "#2d6a4f" },
+        "$description": "Accent — forest green"
+      },
+      "base": {
+        "$type": "color",
+        "$value": { "dark": "#2d6a4f", "light": "#245840" },
+        "$description": "Accent, deeper (gradient end)"
+      },
+      "glow": {
+        "$type": "color",
+        "$value": {
+          "dark": "rgba(58,140,104,0.32)",
+          "light": "rgba(45,106,79,0.30)"
+        },
+        "$description": "Accent glow for shadows"
+      },
+      "soft": {
+        "$type": "color",
+        "$value": {
+          "dark": "rgba(58,140,104,0.14)",
+          "light": "rgba(45,106,79,0.12)"
+        },
+        "$description": "Accent tint background"
+      }
     },
     "crit": {
-      "base": { "$type": "color", "$value": { "dark": "#e4603f", "light": "#9e2f16" }, "$description": "Error / destructive" },
-      "soft": { "$type": "color", "$value": { "dark": "rgba(228,96,63,0.14)", "light": "rgba(158,47,22,0.125)"  } }
+      "base": {
+        "$type": "color",
+        "$value": { "dark": "#e4603f", "light": "#9e2f16" },
+        "$description": "Error / destructive"
+      },
+      "soft": {
+        "$type": "color",
+        "$value": {
+          "dark": "rgba(228,96,63,0.14)",
+          "light": "rgba(158,47,22,0.125)"
+        }
+      }
     },
     "cool": {
-      "base": { "$type": "color", "$value": { "dark": "#7aa0c8", "light": "#365c86" }, "$description": "Informational" },
-      "soft": { "$type": "color", "$value": { "dark": "rgba(122,160,200,0.14)", "light": "rgba(54,92,134,0.125)"  } }
+      "base": {
+        "$type": "color",
+        "$value": { "dark": "#7aa0c8", "light": "#365c86" },
+        "$description": "Informational"
+      },
+      "soft": {
+        "$type": "color",
+        "$value": {
+          "dark": "rgba(122,160,200,0.14)",
+          "light": "rgba(54,92,134,0.125)"
+        }
+      }
     },
     "warn": {
-      "base": { "$type": "color", "$value": { "dark": "#c8a452", "light": "#80560e" }, "$description": "Warning" }
+      "base": {
+        "$type": "color",
+        "$value": { "dark": "#c8a452", "light": "#80560e" },
+        "$description": "Warning"
+      }
     },
     "line": {
-      "1": { "$type": "color", "$value": { "dark": "rgba(242,239,230,0.06)", "light": "rgba(28,25,18,0.1)" }, "$description": "Hairline" },
-      "2": { "$type": "color", "$value": { "dark": "rgba(242,239,230,0.1)", "light": "rgba(28,25,18,0.14)" }, "$description": "Default border" },
-      "3": { "$type": "color", "$value": { "dark": "rgba(242,239,230,0.18)", "light": "rgba(28,25,18,0.24)" }, "$description": "Hover border" }
+      "1": {
+        "$type": "color",
+        "$value": {
+          "dark": "rgba(242,239,230,0.06)",
+          "light": "rgba(28,25,18,0.1)"
+        },
+        "$description": "Hairline"
+      },
+      "2": {
+        "$type": "color",
+        "$value": {
+          "dark": "rgba(242,239,230,0.1)",
+          "light": "rgba(28,25,18,0.14)"
+        },
+        "$description": "Default border"
+      },
+      "3": {
+        "$type": "color",
+        "$value": {
+          "dark": "rgba(242,239,230,0.18)",
+          "light": "rgba(28,25,18,0.24)"
+        },
+        "$description": "Hover border"
+      }
     },
     "onAccent": {
-      "base": { "$type": "color", "$value": { "dark": "#ffffff", "light": "#ffffff" }, "$description": "Text on accent fill" }
+      "base": {
+        "$type": "color",
+        "$value": { "dark": "#ffffff", "light": "#ffffff" },
+        "$description": "Text on accent fill"
+      }
     }
   }
 }

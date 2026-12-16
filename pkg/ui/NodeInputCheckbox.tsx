@@ -13,7 +13,12 @@ export function NodeInputCheckbox({
   return (
     <div className="kfield">
       <label
-        style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 10,
+          cursor: "pointer",
+        }}
       >
         <input
           type="checkbox"
