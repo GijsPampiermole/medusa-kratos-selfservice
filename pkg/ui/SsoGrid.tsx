@@ -8,6 +8,7 @@ const LABELS: Record<string, string> = {
   github: "GitHub",
   apple: "Apple",
   microsoft: "Microsoft",
+  discord: "Discord",
 }
 
 const label = (provider: string) =>
