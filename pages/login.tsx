@@ -16,6 +16,7 @@ import { useEffect, useMemo, useState } from "react"
 
 import { LogoutLink, Messages } from "../pkg"
 import { handleFlowError, handleGetFlowError } from "../pkg/errors"
+import { isAccountNotActive, sendToVerification } from "../pkg/unverified"
 import ory from "../pkg/sdk"
 import { AuthFooter } from "../pkg/ui/AuthFooter"
 import { CardSkeleton } from "../pkg/ui/CardSkeleton"
@@ -102,7 +103,20 @@ const Login: NextPage = () => {
           .catch(handleFlowError(router, "login", setFlow))
           .catch((err: AxiosError<LoginFlow>) => {
             if (err.response?.status === 400) {
-              setFlow(err.response?.data)
+              const next = err.response?.data
+              // Not verified yet: straight to the verify page with a new code.
+              if (isAccountNotActive(next)) {
+                const email =
+                  "identifier" in values ? values.identifier : undefined
+                return sendToVerification(
+                  router,
+                  email,
+                  loginChallenge ? String(loginChallenge) : undefined,
+                ).then((sent) => {
+                  if (!sent) setFlow(next)
+                })
+              }
+              setFlow(next)
               return
             }
             return Promise.reject(err)
