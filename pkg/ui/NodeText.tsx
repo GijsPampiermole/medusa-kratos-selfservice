@@ -19,10 +19,8 @@ const Content = ({ node, attributes }: Props) => {
               borderRadius: 8,
               fontFamily: "var(--font-mono)",
               fontSize: 13,
-              color:
-                text.id === 1050014 ? "var(--fg-3)" : "var(--fg-0)",
-              textDecoration:
-                text.id === 1050014 ? "line-through" : "none",
+              color: text.id === 1050014 ? "var(--fg-3)" : "var(--fg-0)",
+              textDecoration: text.id === 1050014 ? "line-through" : "none",
             }}
           >
             {text.id === 1050014 ? "Used" : text.text}

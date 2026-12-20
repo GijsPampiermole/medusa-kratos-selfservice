@@ -31,7 +31,13 @@ export function StrengthMeter({ value }: Props) {
           <i key={i} style={{ background: i < s ? color : "var(--line-2)" }} />
         ))}
       </div>
-      <div style={{ display: "flex", justifyContent: "space-between", marginTop: 7 }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          marginTop: 7,
+        }}
+      >
         <span style={{ fontSize: 11.5, color: "var(--fg-3)" }}>
           Use 8+ chars, mixed case, a number &amp; symbol
         </span>

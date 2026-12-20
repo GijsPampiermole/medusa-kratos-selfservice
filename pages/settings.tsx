@@ -25,38 +25,111 @@ import {
 /* ── Inline icon set matching the reference design ─────────────── */
 
 const IUser = () => (
-  <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="12" cy="8" r="4" /><path d="M4.5 20 a7.5 7.5 0 0 1 15 0" />
+  <svg
+    viewBox="0 0 24 24"
+    width={18}
+    height={18}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.7}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4.5 20 a7.5 7.5 0 0 1 15 0" />
   </svg>
 )
 const ILock = () => (
-  <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
-    <rect x="5" y="11" width="14" height="9" rx="2.4" /><path d="M8 11 V8 A4 4 0 0 1 16 8 V11" />
+  <svg
+    viewBox="0 0 24 24"
+    width={18}
+    height={18}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.7}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <rect x="5" y="11" width="14" height="9" rx="2.4" />
+    <path d="M8 11 V8 A4 4 0 0 1 16 8 V11" />
   </svg>
 )
 const ILink = () => (
-  <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
-    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+  <svg
+    viewBox="0 0 24 24"
+    width={18}
+    height={18}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.7}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
   </svg>
 )
 const IShield = () => (
-  <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 3 L19 6 V11 C19 16 16 19.5 12 21 C8 19.5 5 16 5 11 V6 Z" /><path d="M9 12 L11.2 14.2 L15.5 9.5" />
+  <svg
+    viewBox="0 0 24 24"
+    width={18}
+    height={18}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.7}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M12 3 L19 6 V11 C19 16 16 19.5 12 21 C8 19.5 5 16 5 11 V6 Z" />
+    <path d="M9 12 L11.2 14.2 L15.5 9.5" />
   </svg>
 )
 const ISmartphone = () => (
-  <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
-    <rect x="7" y="3" width="10" height="18" rx="2.4" /><path d="M11 18 H13" />
+  <svg
+    viewBox="0 0 24 24"
+    width={18}
+    height={18}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.7}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <rect x="7" y="3" width="10" height="18" rx="2.4" />
+    <path d="M11 18 H13" />
   </svg>
 )
 const IKey = () => (
-  <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="8" cy="8" r="4.2" /><path d="M11 11 L20 20 M16.5 16.5 L19 14 M14 14 L17 17" />
+  <svg
+    viewBox="0 0 24 24"
+    width={18}
+    height={18}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.7}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <circle cx="8" cy="8" r="4.2" />
+    <path d="M11 11 L20 20 M16.5 16.5 L19 14 M14 14 L17 17" />
   </svg>
 )
 const IFingerprint = () => (
-  <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 5.5 c-3.6 0-6.5 2.9-6.5 6.5 v2" /><path d="M12 8.5 c-2 0-3.5 1.6-3.5 3.5 v3.5" /><path d="M12 11.5 v4.5" /><path d="M18.5 12 c0-3.6-2.9-6.5-6.5-6.5" /><path d="M15.5 12.5 v2.5 c0 1.2-.2 2-.5 3" />
+  <svg
+    viewBox="0 0 24 24"
+    width={18}
+    height={18}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.7}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M12 5.5 c-3.6 0-6.5 2.9-6.5 6.5 v2" />
+    <path d="M12 8.5 c-2 0-3.5 1.6-3.5 3.5 v3.5" />
+    <path d="M12 11.5 v4.5" />
+    <path d="M18.5 12 c0-3.6-2.9-6.5-6.5-6.5" />
+    <path d="M15.5 12.5 v2.5 c0 1.2-.2 2-.5 3" />
   </svg>
 )
 
@@ -88,7 +161,8 @@ const SECTIONS: Array<{
     id: "password",
     label: "Password",
     title: "Change password",
-    description: "Choose a strong password. You may be asked to re-authenticate.",
+    description:
+      "Choose a strong password. You may be asked to re-authenticate.",
     Icon: ILock,
   },
   {
@@ -102,7 +176,8 @@ const SECTIONS: Array<{
     id: "lookup_secret",
     label: "2FA Backup Codes",
     title: "2FA Backup Codes",
-    description: "One-time codes to sign in if you lose your other 2FA methods.",
+    description:
+      "One-time codes to sign in if you lose your other 2FA methods.",
     Icon: IShield,
   },
   {
@@ -116,7 +191,8 @@ const SECTIONS: Array<{
     id: "webauthn",
     label: "Hardware Tokens",
     title: "Hardware Tokens",
-    description: "Manage WebAuthn security keys (e.g. YubiKey) registered to your account.",
+    description:
+      "Manage WebAuthn security keys (e.g. YubiKey) registered to your account.",
     Icon: IKey,
   },
   {
@@ -138,7 +214,13 @@ interface SectionProps {
   onSubmit: (values: UpdateSettingsFlowBody) => Promise<void>
 }
 
-function SettingsSection({ flow, only, title, description, onSubmit }: SectionProps) {
+function SettingsSection({
+  flow,
+  only,
+  title,
+  description,
+  onSubmit,
+}: SectionProps) {
   if (!flow) return null
   const hasNodes = flow.ui.nodes.some(({ group }) => group === only)
   if (!hasNodes) return null
@@ -324,14 +406,21 @@ const Settings: NextPage = () => {
       <>
         <Head>
           <title>Your backup codes · Medusa</title>
-          <meta name="description" content="Save your Medusa backup recovery codes" />
+          <meta
+            name="description"
+            content="Save your Medusa backup recovery codes"
+          />
         </Head>
 
         <KChrome />
 
         <div className="kauth">
           <div className="kcard kcard-enter">
-            <BackupCodesReveal flow={flow} onSubmit={onSubmit} onDiscard={onDiscardBackupCodes} />
+            <BackupCodesReveal
+              flow={flow}
+              onSubmit={onSubmit}
+              onDiscard={onDiscardBackupCodes}
+            />
           </div>
         </div>
       </>
@@ -342,7 +431,10 @@ const Settings: NextPage = () => {
     <>
       <Head>
         <title>Settings · Medusa</title>
-        <meta name="description" content="Manage your Medusa account settings" />
+        <meta
+          name="description"
+          content="Manage your Medusa account settings"
+        />
       </Head>
 
       <KChrome />
@@ -369,10 +461,18 @@ const Settings: NextPage = () => {
               }}
             >
               <div>
-                <div style={{ fontSize: 17, fontWeight: 600, letterSpacing: "-0.02em" }}>
+                <div
+                  style={{
+                    fontSize: 17,
+                    fontWeight: 600,
+                    letterSpacing: "-0.02em",
+                  }}
+                >
                   Account
                 </div>
-                <div style={{ fontSize: 12, color: "var(--fg-3)", marginTop: 2 }}>
+                <div
+                  style={{ fontSize: 12, color: "var(--fg-3)", marginTop: 2 }}
+                >
                   Manage your account
                 </div>
               </div>
@@ -413,7 +513,13 @@ const Settings: NextPage = () => {
         {/* Desktop sidebar */}
         <aside className="kset-nav">
           <div style={{ padding: "0 13px 14px" }}>
-            <div style={{ fontSize: 17, fontWeight: 600, letterSpacing: "-0.02em" }}>
+            <div
+              style={{
+                fontSize: 17,
+                fontWeight: 600,
+                letterSpacing: "-0.02em",
+              }}
+            >
               Account
             </div>
             <div style={{ fontSize: 12, color: "var(--fg-3)", marginTop: 2 }}>
@@ -463,14 +569,24 @@ const Settings: NextPage = () => {
               className="kset-sect"
               style={{ display: activeSection === id ? "block" : "none" }}
             >
-              {id === "profile" && <ProfileSection flow={flow} onSubmit={onSubmit} />}
-              {id === "password" && <PasswordSection flow={flow} onSubmit={onSubmit} />}
+              {id === "profile" && (
+                <ProfileSection flow={flow} onSubmit={onSubmit} />
+              )}
+              {id === "password" && (
+                <PasswordSection flow={flow} onSubmit={onSubmit} />
+              )}
               {id === "lookup_secret" && (
                 <BackupCodesSection flow={flow} onSubmit={onSubmit} />
               )}
-              {id === "totp" && <AuthenticatorSection flow={flow} onSubmit={onSubmit} />}
-              {id === "webauthn" && <TokensSection flow={flow} onSubmit={onSubmit} />}
-              {id === "passkey" && <PasskeysSection flow={flow} onSubmit={onSubmit} />}
+              {id === "totp" && (
+                <AuthenticatorSection flow={flow} onSubmit={onSubmit} />
+              )}
+              {id === "webauthn" && (
+                <TokensSection flow={flow} onSubmit={onSubmit} />
+              )}
+              {id === "passkey" && (
+                <PasskeysSection flow={flow} onSubmit={onSubmit} />
+              )}
               {id === "oidc" && (
                 <SettingsSection
                   flow={flow}

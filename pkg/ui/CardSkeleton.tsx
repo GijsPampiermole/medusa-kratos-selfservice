@@ -24,9 +24,24 @@ function SkeletonRow({ row, index }: { row: Row; index: number }) {
 
   if (row === "divider") {
     return (
-      <div style={{ display: "flex", alignItems: "center", gap: 14, margin: "22px 0" }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 14,
+          margin: "22px 0",
+        }}
+      >
         <div style={{ flex: 1, height: 1, background: "var(--line-2)" }} />
-        <div className="kskeleton" style={{ width: 46, height: 9, borderRadius: 999, animationDelay: delay }} />
+        <div
+          className="kskeleton"
+          style={{
+            width: 46,
+            height: 9,
+            borderRadius: 999,
+            animationDelay: delay,
+          }}
+        />
         <div style={{ flex: 1, height: 1, background: "var(--line-2)" }} />
       </div>
     )
@@ -34,12 +49,23 @@ function SkeletonRow({ row, index }: { row: Row; index: number }) {
 
   if (row === "sso") {
     return (
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 10 }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: 10,
+          marginBottom: 10,
+        }}
+      >
         {[0, 1].map((i) => (
           <div
             key={i}
             className="kskeleton"
-            style={{ height: ROW_HEIGHT.sso, borderRadius: "var(--r-md)", animationDelay: delay }}
+            style={{
+              height: ROW_HEIGHT.sso,
+              borderRadius: "var(--r-md)",
+              animationDelay: delay,
+            }}
           />
         ))}
       </div>
@@ -48,12 +74,24 @@ function SkeletonRow({ row, index }: { row: Row; index: number }) {
 
   if (row === "otp") {
     return (
-      <div style={{ display: "flex", gap: 9, justifyContent: "center", margin: "8px 0 22px" }}>
+      <div
+        style={{
+          display: "flex",
+          gap: 9,
+          justifyContent: "center",
+          margin: "8px 0 22px",
+        }}
+      >
         {Array.from({ length: 6 }).map((_, i) => (
           <div
             key={i}
             className="kskeleton"
-            style={{ width: 46, height: ROW_HEIGHT.otp, borderRadius: 12, animationDelay: `${i * 45}ms` }}
+            style={{
+              width: 46,
+              height: ROW_HEIGHT.otp,
+              borderRadius: 12,
+              animationDelay: `${i * 45}ms`,
+            }}
           />
         ))}
       </div>
@@ -64,7 +102,13 @@ function SkeletonRow({ row, index }: { row: Row; index: number }) {
     return (
       <div
         className="kskeleton"
-        style={{ width: 118, height: ROW_HEIGHT.link, borderRadius: 999, margin: "-6px 0 20px", animationDelay: delay }}
+        style={{
+          width: 118,
+          height: ROW_HEIGHT.link,
+          borderRadius: 999,
+          margin: "-6px 0 20px",
+          animationDelay: delay,
+        }}
       />
     )
   }
@@ -73,7 +117,12 @@ function SkeletonRow({ row, index }: { row: Row; index: number }) {
     return (
       <div
         className="kskeleton"
-        style={{ height: ROW_HEIGHT.button, borderRadius: "var(--r-md)", marginBottom: 8, animationDelay: delay }}
+        style={{
+          height: ROW_HEIGHT.button,
+          borderRadius: "var(--r-md)",
+          marginBottom: 8,
+          animationDelay: delay,
+        }}
       />
     )
   }
@@ -83,11 +132,21 @@ function SkeletonRow({ row, index }: { row: Row; index: number }) {
     <div style={{ marginBottom: 18 }}>
       <div
         className="kskeleton"
-        style={{ width: 68, height: 9, borderRadius: 999, marginBottom: 10, animationDelay: delay }}
+        style={{
+          width: 68,
+          height: 9,
+          borderRadius: 999,
+          marginBottom: 10,
+          animationDelay: delay,
+        }}
       />
       <div
         className="kskeleton"
-        style={{ height: ROW_HEIGHT.field, borderRadius: "var(--r-md)", animationDelay: delay }}
+        style={{
+          height: ROW_HEIGHT.field,
+          borderRadius: "var(--r-md)",
+          animationDelay: delay,
+        }}
       />
     </div>
   )

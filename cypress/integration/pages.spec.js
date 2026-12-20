@@ -31,8 +31,11 @@ context("Ory Kratos pages", () => {
     cy.get('[name="method"]').should("exist")
   })
 
-  it("can load the welcome page", () => {
+  // The old "Welcome to Ory" page moved to /admin; "/" now only sends a
+  // signed-out visitor on to the login page.
+  it("sends a signed-out visitor from / to the login page", () => {
     cy.visit("/")
-    cy.get("h2").should("exist")
+    cy.location("pathname").should("eq", "/login")
+    cy.get('[name="method"]').should("exist")
   })
 })

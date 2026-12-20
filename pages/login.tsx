@@ -133,9 +133,13 @@ const Login: NextPage = () => {
   // "default" group on this project's Kratos schema (identifier-first),
   // so it's pulled out separately and placed next to the password field
   // rather than rendered generically with the CSRF token.
-  const scriptNodes = nodes.filter((n) => isUiNodeScriptAttributes(n.attributes))
+  const scriptNodes = nodes.filter((n) =>
+    isUiNodeScriptAttributes(n.attributes),
+  )
   const identifierNode = nodes.find(
-    (n) => isUiNodeInputAttributes(n.attributes) && n.attributes.name === "identifier",
+    (n) =>
+      isUiNodeInputAttributes(n.attributes) &&
+      n.attributes.name === "identifier",
   )
   const hiddenDefaultNodes = nodes.filter(
     (n) =>
@@ -183,14 +187,14 @@ const Login: NextPage = () => {
   const title = flow?.refresh
     ? "Confirm Action"
     : flow?.requested_aal === "aal2"
-    ? "Two-Factor Authentication"
-    : "Sign in"
+      ? "Two-Factor Authentication"
+      : "Sign in"
 
   const subtitle = flow?.refresh
     ? "Re-enter your credentials to continue."
     : flow?.requested_aal === "aal2"
-    ? "Enter your second factor to continue."
-    : "Welcome back. Continue to your account."
+      ? "Enter your second factor to continue."
+      : "Welcome back. Continue to your account."
 
   return (
     <>
@@ -231,7 +235,20 @@ const Login: NextPage = () => {
           {/* Global messages */}
           {flow && <Messages messages={flow.ui.messages} />}
 
-          {!flow && <CardSkeleton rows={["sso","sso","button","divider","field","field","link","button"]} />}
+          {!flow && (
+            <CardSkeleton
+              rows={[
+                "sso",
+                "sso",
+                "button",
+                "divider",
+                "field",
+                "field",
+                "link",
+                "button",
+              ]}
+            />
+          )}
 
           {flow && (
             <form
@@ -351,7 +368,6 @@ const Login: NextPage = () => {
                   dispatchSubmit={handleSubmit}
                 />
               ))}
-
             </form>
           )}
 

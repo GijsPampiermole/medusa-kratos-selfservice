@@ -60,5 +60,12 @@ export function useKratosFormState(
     return setValue(id, value)
   }
 
-  return { values, isLoading, setValue, setNodeValue, getNodeValue, handleSubmit }
+  return {
+    values,
+    isLoading,
+    setValue,
+    setNodeValue,
+    getNodeValue,
+    handleSubmit,
+  }
 }

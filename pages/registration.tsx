@@ -95,7 +95,9 @@ const Registration: NextPage = () => {
   const { isLoading, getNodeValue, setNodeValue, handleSubmit } =
     useKratosFormState(nodes, onSubmit as any)
 
-  const scriptNodes = nodes.filter((n) => isUiNodeScriptAttributes(n.attributes))
+  const scriptNodes = nodes.filter((n) =>
+    isUiNodeScriptAttributes(n.attributes),
+  )
   const hiddenDefaultNodes = nodes.filter(
     (n) =>
       n.group === "default" &&
@@ -111,7 +113,11 @@ const Registration: NextPage = () => {
   const fieldNodes = nodes.filter((n) => {
     if (!isUiNodeInputAttributes(n.attributes)) return false
     const attrs = n.attributes as UiNodeInputAttributes
-    if (attrs.type === "hidden" || attrs.type === "submit" || attrs.type === "button") {
+    if (
+      attrs.type === "hidden" ||
+      attrs.type === "submit" ||
+      attrs.type === "button"
+    ) {
       return false
     }
     const group = n.group as string
@@ -121,7 +127,12 @@ const Registration: NextPage = () => {
     if (!isUiNodeInputAttributes(n.attributes)) return false
     const attrs = n.attributes as UiNodeInputAttributes
     const group = n.group as string
-    return attrs.type === "submit" && group !== "oidc" && group !== "passkey" && group !== "webauthn"
+    return (
+      attrs.type === "submit" &&
+      group !== "oidc" &&
+      group !== "passkey" &&
+      group !== "webauthn"
+    )
   })
 
   // Detect name fields for 2-col layout
@@ -148,19 +159,16 @@ const Registration: NextPage = () => {
     return attrs.type === "email" || attrs.name.includes("email")
   })
 
-  const nameNodes = fieldNodes.filter(
-    (n) => isNameField(n) && n !== emailNode,
-  )
+  const nameNodes = fieldNodes.filter((n) => isNameField(n) && n !== emailNode)
   const passwordFieldNode = fieldNodes.find(isPasswordField)
   const otherInputNodes = fieldNodes.filter(
-    (n) =>
-      n !== emailNode &&
-      !isNameField(n) &&
-      !isPasswordField(n),
+    (n) => n !== emailNode && !isNameField(n) && !isPasswordField(n),
   )
 
   const hasOidc = oidcNodes.length > 0
-  const pwValue = passwordFieldNode ? String(getNodeValue(passwordFieldNode) ?? "") : ""
+  const pwValue = passwordFieldNode
+    ? String(getNodeValue(passwordFieldNode) ?? "")
+    : ""
 
   const passkeyNodes = nodes.filter((n) => (n.group as string) === "passkey")
   const hasPasskey = passkeyNodes.length > 0
@@ -218,7 +226,9 @@ const Registration: NextPage = () => {
 
           {flow && <Messages messages={flow.ui.messages} />}
 
-          {!flow && <CardSkeleton rows={["field","field","field","button"]} />}
+          {!flow && (
+            <CardSkeleton rows={["field", "field", "field", "button"]} />
+          )}
 
           {flow && (
             <form

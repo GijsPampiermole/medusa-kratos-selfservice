@@ -22,7 +22,10 @@ import { useKratosFormState } from "./useKratosFormState"
 
 type OnSubmit = (values: UpdateSettingsFlowBody) => Promise<void>
 
-function nodesForGroup(flow: SettingsFlow | undefined, group: string): UiNode[] {
+function nodesForGroup(
+  flow: SettingsFlow | undefined,
+  group: string,
+): UiNode[] {
   if (!flow) return []
   return flow.ui.nodes.filter((n) => n.group === "default" || n.group === group)
 }
@@ -85,7 +88,9 @@ function CredentialRow({
         border: "0.5px solid var(--line-2)",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
+      <div
+        style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}
+      >
         <div
           style={{
             width: 36,
@@ -155,12 +160,38 @@ function credentialMeta(node: UiNode) {
 // instead of the flow-level "Your changes have been saved!" message, which
 // never dismisses itself.
 
-function Spinner({ size = 17, color = "currentColor" }: { size?: number; color?: string }) {
+function Spinner({
+  size = 17,
+  color = "currentColor",
+}: {
+  size?: number
+  color?: string
+}) {
   return (
-    <span className="kspin" style={{ width: size, height: size, display: "inline-flex", flexShrink: 0 }}>
+    <span
+      className="kspin"
+      style={{
+        width: size,
+        height: size,
+        display: "inline-flex",
+        flexShrink: 0,
+      }}
+    >
       <svg viewBox="0 0 24 24" width={size} height={size} fill="none">
-        <circle cx="12" cy="12" r="9" stroke={color} strokeWidth={2.4} style={{ opacity: 0.3 }} />
-        <path d="M12 3 A9 9 0 0 1 21 12" stroke={color} strokeWidth={2.4} strokeLinecap="round" />
+        <circle
+          cx="12"
+          cy="12"
+          r="9"
+          stroke={color}
+          strokeWidth={2.4}
+          style={{ opacity: 0.3 }}
+        />
+        <path
+          d="M12 3 A9 9 0 0 1 21 12"
+          stroke={color}
+          strokeWidth={2.4}
+          strokeLinecap="round"
+        />
       </svg>
     </span>
   )
@@ -220,19 +251,27 @@ function SaveButton({
 
 /* ── Profile ──────────────────────────────────────────────────── */
 
-export function ProfileSection({ flow, onSubmit }: { flow?: SettingsFlow; onSubmit: OnSubmit }) {
+export function ProfileSection({
+  flow,
+  onSubmit,
+}: {
+  flow?: SettingsFlow
+  onSubmit: OnSubmit
+}) {
   const nodes = useMemo(() => nodesForGroup(flow, "profile"), [flow])
-  const { isLoading, getNodeValue, setNodeValue, handleSubmit } = useKratosFormState(
-    nodes,
-    onSubmit as any,
+  const { isLoading, getNodeValue, setNodeValue, handleSubmit } =
+    useKratosFormState(nodes, onSubmit as any)
+  const justSaved = useJustSaved(
+    isLoading,
+    nodes.some((n) => n.messages.some((m) => m.type === "error")),
   )
-  const justSaved = useJustSaved(isLoading, nodes.some((n) => n.messages.some((m) => m.type === "error")))
 
   if (!flow || nodes.length === 0) return null
 
   const defaultNodes = nodes.filter((n) => n.group === "default")
   const submitNode = nodes.find(
-    (n) => isUiNodeInputAttributes(n.attributes) && n.attributes.type === "submit",
+    (n) =>
+      isUiNodeInputAttributes(n.attributes) && n.attributes.type === "submit",
   )
   const emailNode = nodes.find(
     (n) =>
@@ -246,10 +285,14 @@ export function ProfileSection({ flow, onSubmit }: { flow?: SettingsFlow; onSubm
       n.attributes.name.includes("first_name") ||
       n.attributes.name.includes("last_name"))
   const firstNode = nodes.find(
-    (n) => isNameField(n) && (n.attributes as UiNodeInputAttributes).name.match(/first/i),
+    (n) =>
+      isNameField(n) &&
+      (n.attributes as UiNodeInputAttributes).name.match(/first/i),
   )
   const lastNode = nodes.find(
-    (n) => isNameField(n) && (n.attributes as UiNodeInputAttributes).name.match(/last/i),
+    (n) =>
+      isNameField(n) &&
+      (n.attributes as UiNodeInputAttributes).name.match(/last/i),
   )
   const otherNodes = nodes.filter(
     (n) =>
@@ -261,7 +304,11 @@ export function ProfileSection({ flow, onSubmit }: { flow?: SettingsFlow; onSubm
   )
 
   return (
-    <form action={flow.ui.action} method={flow.ui.method} onSubmit={handleSubmit}>
+    <form
+      action={flow.ui.action}
+      method={flow.ui.method}
+      onSubmit={handleSubmit}
+    >
       {defaultNodes.map((node, k) => (
         <Node
           key={`default-${k}`}
@@ -273,7 +320,10 @@ export function ProfileSection({ flow, onSubmit }: { flow?: SettingsFlow; onSubm
         />
       ))}
       <div className="kset-card">
-        <SectionHead title="Profile" sub="Update your personal details and contact email." />
+        <SectionHead
+          title="Profile"
+          sub="Update your personal details and contact email."
+        />
         {emailNode && (
           <Node
             node={emailNode}
@@ -285,7 +335,9 @@ export function ProfileSection({ flow, onSubmit }: { flow?: SettingsFlow; onSubm
           />
         )}
         {(firstNode || lastNode) && (
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div
+            style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}
+          >
             {firstNode && (
               <Node
                 node={firstNode}
@@ -320,7 +372,12 @@ export function ProfileSection({ flow, onSubmit }: { flow?: SettingsFlow; onSubm
         ))}
         <div style={{ marginTop: 6 }}>
           {submitNode && (
-            <SaveButton node={submitNode} label="Save" isLoading={isLoading} justSaved={justSaved} />
+            <SaveButton
+              node={submitNode}
+              label="Save"
+              isLoading={isLoading}
+              justSaved={justSaved}
+            />
           )}
         </div>
       </div>
@@ -330,24 +387,36 @@ export function ProfileSection({ flow, onSubmit }: { flow?: SettingsFlow; onSubm
 
 /* ── Password ─────────────────────────────────────────────────── */
 
-export function PasswordSection({ flow, onSubmit }: { flow?: SettingsFlow; onSubmit: OnSubmit }) {
+export function PasswordSection({
+  flow,
+  onSubmit,
+}: {
+  flow?: SettingsFlow
+  onSubmit: OnSubmit
+}) {
   const nodes = useMemo(() => nodesForGroup(flow, "password"), [flow])
-  const { isLoading, getNodeValue, setNodeValue, handleSubmit } = useKratosFormState(
-    nodes,
-    onSubmit as any,
+  const { isLoading, getNodeValue, setNodeValue, handleSubmit } =
+    useKratosFormState(nodes, onSubmit as any)
+  const justSaved = useJustSaved(
+    isLoading,
+    nodes.some((n) => n.messages.some((m) => m.type === "error")),
   )
-  const justSaved = useJustSaved(isLoading, nodes.some((n) => n.messages.some((m) => m.type === "error")))
 
   if (!flow || nodes.length === 0) return null
 
   const defaultNodes = nodes.filter((n) => n.group === "default")
   const passwordNode = findInput(nodes, "password")
   const submitNode = nodes.find(
-    (n) => isUiNodeInputAttributes(n.attributes) && n.attributes.type === "submit",
+    (n) =>
+      isUiNodeInputAttributes(n.attributes) && n.attributes.type === "submit",
   )
 
   return (
-    <form action={flow.ui.action} method={flow.ui.method} onSubmit={handleSubmit}>
+    <form
+      action={flow.ui.action}
+      method={flow.ui.method}
+      onSubmit={handleSubmit}
+    >
       {defaultNodes.map((node, k) => (
         <Node
           key={`default-${k}`}
@@ -378,7 +447,12 @@ export function PasswordSection({ flow, onSubmit }: { flow?: SettingsFlow; onSub
         )}
         <div style={{ marginTop: 18 }}>
           {submitNode && (
-            <SaveButton node={submitNode} label="Save" isLoading={isLoading} justSaved={justSaved} />
+            <SaveButton
+              node={submitNode}
+              label="Save"
+              isLoading={isLoading}
+              justSaved={justSaved}
+            />
           )}
         </div>
       </div>
@@ -402,7 +476,9 @@ function extractCodes(node?: UiNode): string[] {
 export function backupCodesArePending(flow?: SettingsFlow): boolean {
   if (!flow) return false
   return flow.ui.nodes.some(
-    (n) => isUiNodeTextAttributes(n.attributes) && (n.attributes as UiNodeTextAttributes).text.id === 1050015,
+    (n) =>
+      isUiNodeTextAttributes(n.attributes) &&
+      (n.attributes as UiNodeTextAttributes).text.id === 1050015,
   )
 }
 
@@ -416,12 +492,13 @@ export function BackupCodesReveal({
   onDiscard: () => void
 }) {
   const nodes = useMemo(() => nodesForGroup(flow, "lookup_secret"), [flow])
-  const { isLoading, getNodeValue, setNodeValue, handleSubmit } = useKratosFormState(
-    nodes,
-    onSubmit as any,
-  )
+  const { isLoading, getNodeValue, setNodeValue, handleSubmit } =
+    useKratosFormState(nodes, onSubmit as any)
   const [copied, setCopied] = useState(false)
-  const justSaved = useJustSaved(isLoading, nodes.some((n) => n.messages.some((m) => m.type === "error")))
+  const justSaved = useJustSaved(
+    isLoading,
+    nodes.some((n) => n.messages.some((m) => m.type === "error")),
+  )
 
   if (!flow) return null
 
@@ -455,7 +532,11 @@ export function BackupCodesReveal({
   }
 
   return (
-    <form action={flow.ui.action} method={flow.ui.method} onSubmit={handleSubmit}>
+    <form
+      action={flow.ui.action}
+      method={flow.ui.method}
+      onSubmit={handleSubmit}
+    >
       {defaultNodes.map((node, k) => (
         <Node
           key={`default-${k}`}
@@ -481,11 +562,27 @@ export function BackupCodesReveal({
         <KIcon name="arrowLeft" size={15} />
         Back to settings
       </button>
-      <h1 style={{ fontSize: 21, fontWeight: 600, letterSpacing: "-0.02em", margin: "0 0 8px", color: "var(--fg-0)" }}>
+      <h1
+        style={{
+          fontSize: 21,
+          fontWeight: 600,
+          letterSpacing: "-0.02em",
+          margin: "0 0 8px",
+          color: "var(--fg-0)",
+        }}
+      >
         Your backup codes
       </h1>
-      <p style={{ fontSize: 13.5, color: "var(--fg-2)", margin: "0 0 18px", lineHeight: 1.5 }}>
-        Store these somewhere safe. Each code can be used once if you lose access to your other methods.
+      <p
+        style={{
+          fontSize: 13.5,
+          color: "var(--fg-2)",
+          margin: "0 0 18px",
+          lineHeight: 1.5,
+        }}
+      >
+        Store these somewhere safe. Each code can be used once if you lose
+        access to your other methods.
       </p>
       <div className="kalert kalert-info">
         <KIcon name="info" size={16} />
@@ -519,22 +616,50 @@ export function BackupCodesReveal({
           </div>
         ))}
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 10 }}>
-        <button type="button" className="kbtn kbtn-secondary full" onClick={copyAll}>
-          <KIcon name={copied ? "check" : "copy"} size={16} color={copied ? "var(--accent-hi)" : "currentColor"} />
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: 10,
+          marginBottom: 10,
+        }}
+      >
+        <button
+          type="button"
+          className="kbtn kbtn-secondary full"
+          onClick={copyAll}
+        >
+          <KIcon
+            name={copied ? "check" : "copy"}
+            size={16}
+            color={copied ? "var(--accent-hi)" : "currentColor"}
+          />
           {copied ? "Copied" : "Copy"}
         </button>
-        <button type="button" className="kbtn kbtn-secondary full" onClick={downloadAll}>
+        <button
+          type="button"
+          className="kbtn kbtn-secondary full"
+          onClick={downloadAll}
+        >
           <KIcon name="download" size={16} />
           Download
         </button>
       </div>
       {confirmNode ? (
-        <SaveButton node={confirmNode} label="Done" isLoading={isLoading} justSaved={justSaved} />
+        <SaveButton
+          node={confirmNode}
+          label="Done"
+          isLoading={isLoading}
+          justSaved={justSaved}
+        />
       ) : (
         // Reached via "View codes" rather than a regenerate — nothing to
         // persist, so Done is just a plain return to settings.
-        <button type="button" className="kbtn kbtn-primary full" onClick={onDiscard}>
+        <button
+          type="button"
+          className="kbtn kbtn-primary full"
+          onClick={onDiscard}
+        >
           Done
         </button>
       )}
@@ -542,12 +667,16 @@ export function BackupCodesReveal({
   )
 }
 
-export function BackupCodesSection({ flow, onSubmit }: { flow?: SettingsFlow; onSubmit: OnSubmit }) {
+export function BackupCodesSection({
+  flow,
+  onSubmit,
+}: {
+  flow?: SettingsFlow
+  onSubmit: OnSubmit
+}) {
   const nodes = useMemo(() => nodesForGroup(flow, "lookup_secret"), [flow])
-  const { isLoading, getNodeValue, setNodeValue, handleSubmit } = useKratosFormState(
-    nodes,
-    onSubmit as any,
-  )
+  const { isLoading, getNodeValue, setNodeValue, handleSubmit } =
+    useKratosFormState(nodes, onSubmit as any)
 
   if (!flow || nodes.length === 0) return null
 
@@ -556,8 +685,12 @@ export function BackupCodesSection({ flow, onSubmit }: { flow?: SettingsFlow; on
   const revealNode = findInput(nodes, "lookup_secret_reveal")
   const disableNode = findInput(nodes, "lookup_secret_disable")
   const isActive = !!disableNode
-  const revealAttrs = revealNode?.attributes as UiNodeInputAttributes | undefined
-  const regenerateAttrs = regenerateNode?.attributes as UiNodeInputAttributes | undefined
+  const revealAttrs = revealNode?.attributes as
+    | UiNodeInputAttributes
+    | undefined
+  const regenerateAttrs = regenerateNode?.attributes as
+    | UiNodeInputAttributes
+    | undefined
 
   // Anything in this group that isn't placed by hand below still has to
   // render and submit, exactly as the generic <Flow> renderer did.
@@ -567,7 +700,11 @@ export function BackupCodesSection({ flow, onSubmit }: { flow?: SettingsFlow; on
   const fallbackNodes = nodes.filter((n) => !handledNodes.has(n))
 
   return (
-    <form action={flow.ui.action} method={flow.ui.method} onSubmit={handleSubmit}>
+    <form
+      action={flow.ui.action}
+      method={flow.ui.method}
+      onSubmit={handleSubmit}
+    >
       {defaultNodes.map((node, k) => (
         <Node
           key={`default-${k}`}
@@ -592,13 +729,16 @@ export function BackupCodesSection({ flow, onSubmit }: { flow?: SettingsFlow; on
               padding: "14px 16px",
               borderRadius: 12,
               background: "var(--accent-soft)",
-              border: "0.5px solid color-mix(in srgb, var(--accent-hi) 28%, transparent)",
+              border:
+                "0.5px solid color-mix(in srgb, var(--accent-hi) 28%, transparent)",
               marginBottom: 18,
             }}
           >
             <KIcon name="checkCircle" size={20} color="var(--accent-hi)" />
             <div style={{ flex: 1 }}>
-              <div style={{ fontSize: 13.5, fontWeight: 600 }}>Backup codes are active</div>
+              <div style={{ fontSize: 13.5, fontWeight: 600 }}>
+                Backup codes are active
+              </div>
             </div>
             {revealAttrs && (
               <button
@@ -627,7 +767,11 @@ export function BackupCodesSection({ flow, onSubmit }: { flow?: SettingsFlow; on
             disabled={regenerateAttrs.disabled || isLoading}
             className="kbtn kbtn-primary full"
           >
-            {isLoading ? <Spinner size={17} color="#fff" /> : <KIcon name="refresh" size={17} color="#fff" />}
+            {isLoading ? (
+              <Spinner size={17} color="#fff" />
+            ) : (
+              <KIcon name="refresh" size={17} color="#fff" />
+            )}
             Generate new backup recovery codes
           </button>
         )}
@@ -655,19 +799,27 @@ export function BackupCodesSection({ flow, onSubmit }: { flow?: SettingsFlow; on
 
 /* ── Hardware tokens (WebAuthn) ───────────────────────────────── */
 
-export function TokensSection({ flow, onSubmit }: { flow?: SettingsFlow; onSubmit: OnSubmit }) {
+export function TokensSection({
+  flow,
+  onSubmit,
+}: {
+  flow?: SettingsFlow
+  onSubmit: OnSubmit
+}) {
   const nodes = useMemo(() => nodesForGroup(flow, "webauthn"), [flow])
-  const { isLoading, getNodeValue, setNodeValue, handleSubmit } = useKratosFormState(
-    nodes,
-    onSubmit as any,
-  )
+  const { isLoading, getNodeValue, setNodeValue, handleSubmit } =
+    useKratosFormState(nodes, onSubmit as any)
 
   if (!flow || nodes.length === 0) return null
 
   const defaultNodes = nodes.filter((n) => n.group === "default")
-  const scriptNodes = nodes.filter((n) => isUiNodeScriptAttributes(n.attributes))
+  const scriptNodes = nodes.filter((n) =>
+    isUiNodeScriptAttributes(n.attributes),
+  )
   const removeNodes = nodes.filter(
-    (n) => isUiNodeInputAttributes(n.attributes) && n.attributes.name === "webauthn_remove",
+    (n) =>
+      isUiNodeInputAttributes(n.attributes) &&
+      n.attributes.name === "webauthn_remove",
   )
   const displayNameNode = findInput(nodes, "webauthn_register_displayname")
   const triggerNode = nodes.find(
@@ -678,7 +830,11 @@ export function TokensSection({ flow, onSubmit }: { flow?: SettingsFlow; onSubmi
   const hiddenRegisterNode = findInput(nodes, "webauthn_register")
 
   return (
-    <form action={flow.ui.action} method={flow.ui.method} onSubmit={handleSubmit}>
+    <form
+      action={flow.ui.action}
+      method={flow.ui.method}
+      onSubmit={handleSubmit}
+    >
       {scriptNodes.map((node, k) => (
         <Node
           key={`script-${k}`}
@@ -705,7 +861,14 @@ export function TokensSection({ flow, onSubmit }: { flow?: SettingsFlow; onSubmi
           sub="Manage WebAuthn security keys (e.g. YubiKey) registered to your account."
         />
         {removeNodes.length > 0 && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 20 }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 8,
+              marginBottom: 20,
+            }}
+          >
             {removeNodes.map((node, k) => {
               const { displayName, meta } = credentialMeta(node)
               return (
@@ -745,7 +908,8 @@ export function TokensSection({ flow, onSubmit }: { flow?: SettingsFlow; onSubmi
             className="kbtn kbtn-primary full"
             disabled={triggerNode.attributes.disabled || isLoading}
             onClick={() => {
-              const onclick = (triggerNode.attributes as UiNodeInputAttributes).onclick
+              const onclick = (triggerNode.attributes as UiNodeInputAttributes)
+                .onclick
               if (onclick) callWebauthnFunction(onclick)
             }}
           >
@@ -764,17 +928,23 @@ export function TokensSection({ flow, onSubmit }: { flow?: SettingsFlow; onSubmi
 // whatever the flow actually returns, so it lights up automatically once
 // the backend config adds the method, without another UI change.
 
-export function PasskeysSection({ flow, onSubmit }: { flow?: SettingsFlow; onSubmit: OnSubmit }) {
+export function PasskeysSection({
+  flow,
+  onSubmit,
+}: {
+  flow?: SettingsFlow
+  onSubmit: OnSubmit
+}) {
   const nodes = useMemo(() => nodesForGroup(flow, "passkey"), [flow])
-  const { isLoading, getNodeValue, setNodeValue, handleSubmit } = useKratosFormState(
-    nodes,
-    onSubmit as any,
-  )
+  const { isLoading, getNodeValue, setNodeValue, handleSubmit } =
+    useKratosFormState(nodes, onSubmit as any)
 
   if (!flow || nodes.length === 0) return null
 
   const defaultNodes = nodes.filter((n) => n.group === "default")
-  const scriptNodes = nodes.filter((n) => isUiNodeScriptAttributes(n.attributes))
+  const scriptNodes = nodes.filter((n) =>
+    isUiNodeScriptAttributes(n.attributes),
+  )
   const removeNodes = nodes.filter(
     (n) =>
       isUiNodeInputAttributes(n.attributes) &&
@@ -788,7 +958,9 @@ export function PasskeysSection({ flow, onSubmit }: { flow?: SettingsFlow; onSub
       n.attributes.name.includes("trigger"),
   )
   const handledNames = new Set(
-    [...removeNodes, triggerNode].filter(Boolean).map((n) => (n!.attributes as UiNodeInputAttributes).name),
+    [...removeNodes, triggerNode]
+      .filter(Boolean)
+      .map((n) => (n!.attributes as UiNodeInputAttributes).name),
   )
   const remainingNodes = nodes.filter(
     (n) =>
@@ -798,7 +970,11 @@ export function PasskeysSection({ flow, onSubmit }: { flow?: SettingsFlow; onSub
   )
 
   return (
-    <form action={flow.ui.action} method={flow.ui.method} onSubmit={handleSubmit}>
+    <form
+      action={flow.ui.action}
+      method={flow.ui.method}
+      onSubmit={handleSubmit}
+    >
       {scriptNodes.map((node, k) => (
         <Node
           key={`script-${k}`}
@@ -825,7 +1001,14 @@ export function PasskeysSection({ flow, onSubmit }: { flow?: SettingsFlow; onSub
           sub="Sign in without a password using your device's biometrics."
         />
         {removeNodes.length > 0 ? (
-          <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 20 }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 8,
+              marginBottom: 20,
+            }}
+          >
             {removeNodes.map((node, k) => {
               const { displayName, meta } = credentialMeta(node)
               return (
@@ -862,7 +1045,8 @@ export function PasskeysSection({ flow, onSubmit }: { flow?: SettingsFlow; onSub
             className="kbtn kbtn-primary full"
             disabled={triggerNode.attributes.disabled || isLoading}
             onClick={() => {
-              const onclick = (triggerNode.attributes as UiNodeInputAttributes).onclick
+              const onclick = (triggerNode.attributes as UiNodeInputAttributes)
+                .onclick
               if (onclick) callWebauthnFunction(onclick)
             }}
           >
@@ -877,25 +1061,35 @@ export function PasskeysSection({ flow, onSubmit }: { flow?: SettingsFlow; onSub
 
 /* ── Authenticator app (TOTP) ─────────────────────────────────── */
 
-export function AuthenticatorSection({ flow, onSubmit }: { flow?: SettingsFlow; onSubmit: OnSubmit }) {
+export function AuthenticatorSection({
+  flow,
+  onSubmit,
+}: {
+  flow?: SettingsFlow
+  onSubmit: OnSubmit
+}) {
   const nodes = useMemo(() => nodesForGroup(flow, "totp"), [flow])
-  const { isLoading, getNodeValue, setNodeValue, handleSubmit } = useKratosFormState(
-    nodes,
-    onSubmit as any,
-  )
+  const { isLoading, getNodeValue, setNodeValue, handleSubmit } =
+    useKratosFormState(nodes, onSubmit as any)
   const [copied, setCopied] = useState(false)
-  const justSaved = useJustSaved(isLoading, nodes.some((n) => n.messages.some((m) => m.type === "error")))
+  const justSaved = useJustSaved(
+    isLoading,
+    nodes.some((n) => n.messages.some((m) => m.type === "error")),
+  )
 
   if (!flow || nodes.length === 0) return null
 
   const defaultNodes = nodes.filter((n) => n.group === "default")
   const qrNode = nodes.find((n) => isUiNodeImageAttributes(n.attributes))
   const secretNode = nodes.find(
-    (n) => isUiNodeTextAttributes(n.attributes) && n.attributes.id === "totp_secret_key",
+    (n) =>
+      isUiNodeTextAttributes(n.attributes) &&
+      n.attributes.id === "totp_secret_key",
   )
   const codeNode = findInput(nodes, "totp_code")
   const submitNode = nodes.find(
-    (n) => isUiNodeInputAttributes(n.attributes) && n.attributes.type === "submit",
+    (n) =>
+      isUiNodeInputAttributes(n.attributes) && n.attributes.type === "submit",
   )
 
   const secretText = secretNode
@@ -914,7 +1108,11 @@ export function AuthenticatorSection({ flow, onSubmit }: { flow?: SettingsFlow; 
   }
 
   return (
-    <form action={flow.ui.action} method={flow.ui.method} onSubmit={handleSubmit}>
+    <form
+      action={flow.ui.action}
+      method={flow.ui.method}
+      onSubmit={handleSubmit}
+    >
       {defaultNodes.map((node, k) => (
         <Node
           key={`default-${k}`}
@@ -930,7 +1128,14 @@ export function AuthenticatorSection({ flow, onSubmit }: { flow?: SettingsFlow; 
           title="Authenticator app (TOTP)"
           sub="Scan the QR code with an authenticator app, then enter the generated code to confirm."
         />
-        <div style={{ display: "flex", gap: 22, flexWrap: "wrap", alignItems: "flex-start" }}>
+        <div
+          style={{
+            display: "flex",
+            gap: 22,
+            flexWrap: "wrap",
+            alignItems: "flex-start",
+          }}
+        >
           {qrNode && (
             <div>
               <div className="klabel" style={{ marginBottom: 10 }}>
@@ -1071,17 +1276,15 @@ function AboutLinks({ links }: { links: { label: string; href: string }[] }) {
 export function AboutSection() {
   return (
     <div className="kset-card">
-      <SectionHead
-        title="About"
-        sub="App details, version and support."
-      />
+      <SectionHead title="About" sub="App details, version and support." />
 
       <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-
         {/* App */}
         <div>
           <AboutLabel>Medusa</AboutLabel>
-          <div style={{ fontSize: 13.5, color: "var(--fg-2)", lineHeight: 1.6 }}>
+          <div
+            style={{ fontSize: 13.5, color: "var(--fg-2)", lineHeight: 1.6 }}
+          >
             Your account and authentication portal for Medusa.
           </div>
         </div>
@@ -1105,7 +1308,9 @@ export function AboutSection() {
         {/* Support */}
         <div>
           <AboutLabel>Support</AboutLabel>
-          <div style={{ fontSize: 13.5, color: "var(--fg-2)", lineHeight: 1.6 }}>
+          <div
+            style={{ fontSize: 13.5, color: "var(--fg-2)", lineHeight: 1.6 }}
+          >
             Need help with your account? Contact our support team.
           </div>
           <a
@@ -1122,8 +1327,14 @@ export function AboutSection() {
           <AboutLabel>Legal &amp; Privacy</AboutLabel>
           <AboutLinks
             links={[
-              { label: "Privacy Policy", href: "https://medusa.nirah.nl/privacy" },
-              { label: "Terms of Service", href: "https://medusa.nirah.nl/terms" },
+              {
+                label: "Privacy Policy",
+                href: "https://medusa.nirah.nl/privacy",
+              },
+              {
+                label: "Terms of Service",
+                href: "https://medusa.nirah.nl/terms",
+              },
               { label: "Security", href: "https://medusa.nirah.nl/security" },
             ]}
           />
@@ -1132,16 +1343,26 @@ export function AboutSection() {
         {/* Authentication infrastructure */}
         <div style={{ paddingTop: 8, borderTop: "0.5px solid var(--line-1)" }}>
           <AboutLabel>Authentication</AboutLabel>
-          <p style={{ fontSize: 13, color: "var(--fg-2)", lineHeight: 1.6, margin: 0 }}>
+          <p
+            style={{
+              fontSize: 13,
+              color: "var(--fg-2)",
+              lineHeight: 1.6,
+              margin: 0,
+            }}
+          >
             Medusa's authentication infrastructure is built using the
-            open-source Ory Kratos and Ory Hydra projects. These services
-            are self-hosted and operated by Nirah.
+            open-source Ory Kratos and Ory Hydra projects. These services are
+            self-hosted and operated by Nirah.
           </p>
           <AboutLinks
             links={[
               { label: "Ory Kratos", href: "https://www.ory.sh/kratos/" },
               { label: "Ory Hydra", href: "https://www.ory.sh/hydra/" },
-              { label: "Open-source licenses", href: "https://www.apache.org/licenses/LICENSE-2.0" },
+              {
+                label: "Open-source licenses",
+                href: "https://www.apache.org/licenses/LICENSE-2.0",
+              },
             ]}
           />
         </div>
@@ -1149,11 +1370,17 @@ export function AboutSection() {
         {/* Company */}
         <div style={{ paddingTop: 8, borderTop: "0.5px solid var(--line-1)" }}>
           <AboutLabel>Medusa</AboutLabel>
-          <p style={{ fontSize: 13, color: "var(--fg-2)", lineHeight: 1.6, margin: 0 }}>
+          <p
+            style={{
+              fontSize: 13,
+              color: "var(--fg-2)",
+              lineHeight: 1.6,
+              margin: 0,
+            }}
+          >
             © {new Date().getFullYear()} Nirah. All rights reserved.
           </p>
         </div>
-
       </div>
     </div>
   )

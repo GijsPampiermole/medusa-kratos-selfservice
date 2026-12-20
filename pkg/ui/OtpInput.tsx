@@ -26,7 +26,9 @@ export function OtpInput({ length = 6, value, onChange }: Props) {
 
   const onPaste = (e: ClipboardEvent<HTMLDivElement>) => {
     e.preventDefault()
-    const d = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, length)
+    const d = (e.clipboardData.getData("text") || "")
+      .replace(/\D/g, "")
+      .slice(0, length)
     onChange(d)
     refs.current[Math.min(d.length, length - 1)]?.focus()
   }
@@ -36,7 +38,9 @@ export function OtpInput({ length = 6, value, onChange }: Props) {
       {Array.from({ length }).map((_, i) => (
         <input
           key={i}
-          ref={(el) => { refs.current[i] = el }}
+          ref={(el) => {
+            refs.current[i] = el
+          }}
           inputMode="numeric"
           maxLength={1}
           className={value[i] ? "filled" : ""}

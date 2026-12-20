@@ -47,7 +47,10 @@ const Admin: NextPage = () => {
     <div className={"container-fluid"}>
       <Head>
         <title>Ory Admin · Medusa</title>
-        <meta name="description" content="Ory Kratos managed UI reference and session inspector" />
+        <meta
+          name="description"
+          content="Ory Kratos managed UI reference and session inspector"
+        />
       </Head>
 
       <MarginCard wide>

@@ -49,7 +49,9 @@ const Error: NextPage = () => {
   // to the raw payload when it's shaped differently.
   const payload = typeof error === "string" ? undefined : (error as any)?.error
   const message: string =
-    payload?.reason || payload?.message || "The identity server reported an error."
+    payload?.reason ||
+    payload?.message ||
+    "The identity server reported an error."
 
   return (
     <>

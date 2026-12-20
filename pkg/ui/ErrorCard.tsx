@@ -55,7 +55,11 @@ export function ErrorCard({
                 justifyContent: "center",
               }}
             >
-              <KIcon name={tone === "crit" ? "alert" : "info"} size={24} color={accent} />
+              <KIcon
+                name={tone === "crit" ? "alert" : "info"}
+                size={24}
+                color={accent}
+              />
             </div>
           </div>
 
@@ -91,7 +95,11 @@ export function ErrorCard({
           )}
 
           {action && (
-            <button type="button" className="kbtn kbtn-primary full" onClick={action.onClick}>
+            <button
+              type="button"
+              className="kbtn kbtn-primary full"
+              onClick={action.onClick}
+            >
               <KIcon name="refresh" size={17} color="#fff" />
               {action.label}
             </button>
