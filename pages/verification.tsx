@@ -289,10 +289,8 @@ const Verification: NextPage = () => {
             </button>
           </div>
           <div style={{ textAlign: "center", marginTop: 10 }}>
-            <Link href="/login" passHref>
-              <a className="klink" style={{ color: "var(--fg-3)" }}>
-                Use a different account
-              </a>
+            <Link href="/login" className="klink" style={{ color: "var(--fg-3)" }}>
+              Use a different account
             </Link>
           </div>
 

@@ -45,7 +45,6 @@ function MyApp({ Component, pageProps }: AppProps) {
         icon={toastIcon}
         closeButton={ToastClose}
         toastClassName={(ctx) => `ktoast ktoast-${ctx?.type ?? "default"}`}
-        bodyClassName="ktoast-body"
       />
     </div>
   )

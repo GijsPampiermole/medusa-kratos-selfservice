@@ -322,8 +322,8 @@ const Login: NextPage = () => {
               {/* Forgot password link (between password field and submit) */}
               {hasPassword && !aal && !refresh && (
                 <div style={{ margin: "-6px 0 20px" }}>
-                  <Link href="/recovery" passHref>
-                    <a className="klink">Forgot password?</a>
+                  <Link href="/recovery" className="klink">
+                    Forgot password?
                   </Link>
                 </div>
               )}
@@ -376,8 +376,8 @@ const Login: NextPage = () => {
               }}
             >
               Don&apos;t have an account?{" "}
-              <Link href="/registration" passHref>
-                <a className="klink">Sign up</a>
+              <Link href="/registration" className="klink">
+                Sign up
               </Link>
             </div>
           )}

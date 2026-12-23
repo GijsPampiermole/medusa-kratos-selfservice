@@ -1,4 +1,3 @@
-import { Card, CardTitle, P, H2, H3, CodeBox } from "@ory/themes"
 import { AxiosError } from "axios"
 import type { NextPage } from "next"
 import Head from "next/head"
@@ -51,22 +50,22 @@ const Admin: NextPage = () => {
       </Head>
 
       <MarginCard wide>
-        <CardTitle>Welcome to Ory!</CardTitle>
-        <P>
+        <h1 className="kcard-title">Welcome to Ory!</h1>
+        <p>
           Welcome to the Ory Managed UI. This UI implements a run-of-the-mill
           user interface for all self-service flows (login, registration,
           recovery, verification, settings). The purpose of this UI is to help
           you get started quickly. In the long run, you probably want to
           implement your own custom user interface.
-        </P>
+        </p>
         <div className="row">
           <div className="col-md-4 col-xs-12">
             <div className="box">
-              <H3>Documentation</H3>
-              <P>
+              <h3>Documentation</h3>
+              <p>
                 Here are some useful documentation pieces that help you get
                 started.
-              </P>
+              </p>
               <div className="row">
                 <DocsButton
                   title="Get Started"
@@ -98,19 +97,21 @@ const Admin: NextPage = () => {
           </div>
           <div className="col-md-8 col-xs-12">
             <div className="box">
-              <H3>Session Information</H3>
-              <P>
+              <h3>Session Information</h3>
+              <p>
                 Below you will find the decoded Ory Session if you are logged
                 in.
-              </P>
-              <CodeBox data-testid="session-content" code={session} />
+              </p>
+              <pre className="kcodebox" data-testid="session-content">
+                <code>{session}</code>
+              </pre>
             </div>
           </div>
         </div>
       </MarginCard>
 
-      <Card wide>
-        <H2>Other User Interface Screens</H2>
+      <MarginCard wide>
+        <h2>Other User Interface Screens</h2>
         <div className={"row"}>
           <DocsButton
             unresponsive
@@ -154,7 +155,7 @@ const Admin: NextPage = () => {
             title={"Logout"}
           />
         </div>
-      </Card>
+      </MarginCard>
     </div>
   )
 }

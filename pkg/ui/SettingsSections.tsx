@@ -1133,7 +1133,7 @@ export function AboutSection() {
         <div style={{ paddingTop: 8, borderTop: "0.5px solid var(--line-1)" }}>
           <AboutLabel>Authentication</AboutLabel>
           <p style={{ fontSize: 13, color: "var(--fg-2)", lineHeight: 1.6, margin: 0 }}>
-            Medusa's authentication infrastructure is built using the
+            Medusa&apos;s authentication infrastructure is built using the
             open-source Ory Kratos and Ory Hydra projects. These services
             are self-hosted and operated by Nirah.
           </p>
