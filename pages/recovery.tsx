@@ -79,20 +79,19 @@ const Recovery: NextPage = () => {
       <div className="kauth">
         <div className="kcard kcard-enter">
           {/* Back link */}
-          <Link href="/login" passHref>
-            <a
-              className="klink"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                marginBottom: 18,
-                fontSize: 13.5,
-              }}
-            >
-              <KIcon name="arrowLeft" size={15} />
-              Back
-            </a>
+          <Link
+            href="/login"
+            className="klink"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              marginBottom: 18,
+              fontSize: 13.5,
+            }}
+          >
+            <KIcon name="arrowLeft" size={15} />
+            Back
           </Link>
 
           {/* Title */}

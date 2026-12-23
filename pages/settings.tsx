@@ -3,7 +3,7 @@ import { AxiosError } from "axios"
 import type { NextPage } from "next"
 import Head from "next/head"
 import { useRouter } from "next/router"
-import { useEffect, useState } from "react"
+import { useEffect, useState, type ReactElement } from "react"
 
 import { Flow, LogoutLink, Messages, Methods } from "../pkg"
 import { handleFlowError } from "../pkg/errors"
@@ -75,7 +75,7 @@ const SECTIONS: Array<{
   label: string
   title: string
   description: string
-  Icon: () => JSX.Element
+  Icon: () => ReactElement
 }> = [
   {
     id: "profile",

@@ -98,8 +98,8 @@ export function ErrorCard({
           )}
 
           <div style={{ textAlign: "center", marginTop: action ? 18 : 4 }}>
-            <Link href={secondary.href} passHref>
-              <a className="klink">{secondary.label}</a>
+            <Link href={secondary.href} className="klink">
+              {secondary.label}
             </Link>
           </div>
 

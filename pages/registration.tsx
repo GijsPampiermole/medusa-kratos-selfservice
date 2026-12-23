@@ -392,10 +392,8 @@ const Registration: NextPage = () => {
             }}
           >
             Already have an account?{" "}
-            <Link href="/login" passHref>
-              <a data-testid="cta-link" className="klink">
-                Sign in
-              </a>
+            <Link href="/login" data-testid="cta-link" className="klink">
+              Sign in
             </Link>
           </div>
 

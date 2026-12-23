@@ -1,9 +1,16 @@
 // @ory/integrations offers a package for integrating with NextJS.
-import { config, createApiHandler } from "@ory/integrations/next-edge"
+import { createApiHandler } from "@ory/integrations/next-edge"
 import type { NextApiRequest, NextApiResponse } from "next"
 
-// We need to export the config.
-export { config }
+// The proxy streams the raw request body through to Kratos, so Next's body
+// parser must stay off. Next 16 (Turbopack) only recognises this when it is a
+// literal `config` export in the route, not re-exported from another module —
+// this is the same object @ory/integrations exports as `config`.
+export const config = {
+  api: {
+    bodyParser: false,
+  },
+}
 
 // The Ory Cloud API "bridge".
 const proxy = createApiHandler({

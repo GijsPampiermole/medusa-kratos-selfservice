@@ -203,8 +203,9 @@ body {
 .ktoast-success::before { background: var(--accent-soft); }
 .ktoast-success { border-color: color-mix(in srgb, var(--accent-hi) 32%, var(--line-2)); }
 .ktoast-info::before, .ktoast-default::before, .ktoast-warning::before { background: var(--cool-soft); }
-.ktoast-body { position: relative; flex: 1; display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 0; }
-.ktoast-body .Toastify__toast-icon { width: auto; margin: 1px 0 0; flex-shrink: 0; }
+/* react-toastify v11 dropped the bodyClassName prop; style its default body node directly. */
+.ktoast .Toastify__toast-body { position: relative; flex: 1; display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 0; }
+.ktoast .Toastify__toast-icon { width: auto; margin: 1px 0 0; flex-shrink: 0; }
 .ktoast-close {
   position: relative; flex-shrink: 0;
   width: 22px; height: 22px; border-radius: 7px;
